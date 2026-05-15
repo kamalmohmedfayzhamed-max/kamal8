@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Color Palette Generator</title>
+  <style>
+    body{
+      background:#111;
+      color:white;
+      text-align:center;
+      font-family:Arial;
+    }
+    #palette{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-top:20px;
+    }
+    .box{
+      width:120px;
+      height:120px;
+      border-radius:10px;
+      display:flex;
+      align-items:end;
+      justify-content:center;
+      padding:10px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+    button{
+      padding:10px 20px;
+      margin-top:20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Color Palette Generator</h1>
+
+<button onclick="generatePalette()">Generate Colors</button>
+
+<div id="palette"></div>
+
+<script>
+function randomColor(){
+  const r = Math.floor(Math.random()*256);
+  const g = Math.floor(Math.random()*256);
+  const b = Math.floor(Math.random()*256);
+
+  return `rgb(${r},${g},${b})`;
+}
+
+function generatePalette(){
+  const palette = document.getElementById("palette");
+  palette.innerHTML = "";
+
+  for(let i=0;i<5;i++){
+    const color = randomColor();
+
+    const box = document.createElement("div");
+    box.classList.add("box");
+    box.style.background = color;
+    box.innerText = color;
+
+    box.onclick = function(){
+      navigator.clipboard.writeText(color);
+      alert("Copied: " + color);
+    };
+
+    palette.appendChild(box);
+  }
+}
+</script>
+
+</body>
+</html>

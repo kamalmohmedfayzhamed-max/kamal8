@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+  background:#111;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+}
+
+table{
+  width:80%;
+  margin:auto;
+  border-collapse:collapse;
+}
+
+th,td{
+  border:1px solid white;
+  padding:10px;
+}
+
+th{
+  background:teal;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Table Generator</h1>
+
+<table id="myTable">
+<tr>
+  <th>ID</th>
+  <th>Name</th>
+  <th>Job</th>
+</tr>
+</table>
+
+<script>
+const data = [
+  [1,"Kamal","Developer"],
+  [2,"Mohamed","Designer"],
+  [3,"Fayez","Manager"]
+];
+
+const table = document.getElementById("myTable");
+
+data.forEach(function(rowData){
+  const row = document.createElement("tr");
+
+  rowData.forEach(function(cellData){
+    const cell = document.createElement("td");
+    cell.innerText = cellData;
+    row.appendChild(cell);
+  });
+
+  table.appendChild(row);
+});
+</script>
+
+</body>
+</html>

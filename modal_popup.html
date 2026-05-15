@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+  background:#111;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+}
+
+button{
+  padding:10px 20px;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+  background:white;
+  color:black;
+  width:300px;
+  margin:15% auto;
+  padding:20px;
+  border-radius:10px;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Popup Project</h1>
+
+<button id="openBtn">Open Modal</button>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" id="closeBtn">X</span>
+    <h2>Hello Kamal</h2>
+    <p>This is Popup Window</p>
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById("modal");
+const openBtn = document.getElementById("openBtn");
+const closeBtn = document.getElementById("closeBtn");
+
+openBtn.onclick = function(){
+  modal.style.display = "block";
+};
+
+closeBtn.onclick = function(){
+  modal.style.display = "none";
+};
+
+window.onclick = function(event){
+  if(event.target == modal){
+    modal.style.display = "none";
+  }
+};
+</script>
+
+</body>
+</html>
